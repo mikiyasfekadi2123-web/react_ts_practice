@@ -4,10 +4,17 @@ import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
 
-function App() {
+export default function App() {
   const [count, setCount] = useState(0)
+  const [name, setName] = useState("");
+  const [user, setUser] = useState<string | null>(null); 
+  const [value, setValue] = useState("");
+
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+setValue(e.target.value);
 
   return (
+    
     <>
       <section id="center">
         <div className="hero">
@@ -20,6 +27,10 @@ function App() {
           <p>
             Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
           </p>
+          <p>Count: {count}</p>
+          <button onClick={() => setCount(count + 1)}>+</button>
+          <button onClick={() => setUser("Ali")}>Set User</button>
+          <p>User: {user ?? "not set"}</p>
         </div>
         <button
           type="button"
@@ -112,11 +123,13 @@ function App() {
           </ul>
         </div>
       </section>
+      <input value={value} onChange={handleChange} placeholder="Type here" />
 
       <div className="ticks"></div>
       <section id="spacer"></section>
+      
     </>
-  )
+  );
 }
 
 export default App
